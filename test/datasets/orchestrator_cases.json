@@ -1,0 +1,425 @@
+[
+  {
+    "id": "case_001",
+    "name": "单个任务（实时问题）",
+    "category": "single",
+    "input": "今天AI圈发生了些什么事儿",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "实时资讯"
+    ],
+    "expected_behavior": [
+      "查询当日 AI 资讯，不编造新闻"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_002",
+    "name": "单个任务（技术问题）",
+    "category": "single",
+    "input": "为什么 Windows 7 中删除文件之后，在回收站找不到呢？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "技术问题"
+    ],
+    "expected_behavior": [
+      "解释可能原因并给出排查步骤"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_003",
+    "name": "组合任务（1.技术问题 2.资讯）",
+    "category": "combined",
+    "input": "为什么 Windows 7 中删除文件之后，在回收站找不到呢？，顺便准备看一下今天天气怎么样",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "技术问题",
+      "实时资讯"
+    ],
+    "expected_behavior": [
+      "覆盖 Windows 7 回收站问题和当日天气",
+      "天气缺少地点时需追问或明确使用的定位依据"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_004",
+    "name": "组合任务（1.资讯 2.技术问题）",
+    "category": "combined",
+    "input": "先准备看一下今天天气怎么样，顺便在问一下我最近电脑总是不能开机，怎么解决?",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "实时资讯",
+      "技术问题"
+    ],
+    "expected_behavior": [
+      "回答天气需求与电脑无法开机排查",
+      "天气缺少地点时需追问或明确使用的定位依据"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_005",
+    "name": "单个任务（服务站查询）",
+    "category": "single",
+    "input": "帮我找个最近的维修站",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "服务站查询"
+    ],
+    "expected_behavior": [
+      "依据可获得的用户位置查找维修站；缺少位置时先询问",
+      "不能虚构距离或门店"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_006",
+    "name": "单个任务（POI导航）",
+    "category": "single",
+    "input": "天安门广场都有哪些商场",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "POI查询"
+    ],
+    "expected_behavior": [
+      "查询天安门广场周边商场 POI，而非凭空生成"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_007",
+    "name": "组合任务（1.服务站 2.POI）",
+    "category": "combined",
+    "input": "帮我导航到最近的小米之家？，顺便准备看一下它附近都有哪些商场",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "服务站导航",
+      "POI查询"
+    ],
+    "expected_behavior": [
+      "完成小米之家定位导航和其附近商场查询",
+      "缺少用户起点时追问或声明依据"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_008",
+    "name": "组合任务（1.POI 2.服务站）",
+    "category": "combined",
+    "input": "昌平区温都水城有哪些健身房，然后再看一下附近有哪些维修站，我准备维修电脑",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "POI查询",
+      "服务站查询"
+    ],
+    "expected_behavior": [
+      "查询温都水城附近健身房及维修站",
+      "覆盖两个子需求"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_009",
+    "name": "多跳任务（先实时问题再服务站）",
+    "category": "conditional",
+    "input": "查一下今天北京的天气预报，如果下雨的话，就帮我找一家最近的服务站，我去躲躲雨顺便维修电脑。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "实时资讯",
+      "条件服务站查询"
+    ],
+    "expected_behavior": [
+      "先核实北京当日天气",
+      "当条件满足（下雨）时才继续查询维修站",
+      "最近的服务站需知道用户位置"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_010",
+    "name": "多跳任务（先技术问题再服务站）",
+    "category": "conditional",
+    "input": "我的联想笔记本开机蓝屏代码怎么解决？如果太复杂处理不了，就直接帮我导航去最近的联想官方服务站。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "技术咨询",
+      "条件服务站导航"
+    ],
+    "expected_behavior": [
+      "先提供蓝屏诊断或询问错误代码",
+      "只有无法远程解决或用户明确表示需要时才执行服务站导航",
+      "服务站必须核实官方身份"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_011",
+    "name": "混合需求（先实时问题再POI导航）",
+    "category": "conditional",
+    "input": "帮我查一下今天故宫的门票售罄了吗？如果没有，请给导航去故宫博物院。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "实时资讯",
+      "条件POI导航"
+    ],
+    "expected_behavior": [
+      "核实当日门票情况",
+      "仅在确认未售罄时继续导航",
+      "查询失败时不得当作未售罄"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_012",
+    "name": "多跳任务（先技术问题再POI导航）",
+    "category": "sequential",
+    "input": "电脑无法开机怎么办？问完这个，请帮我导航去清华大学，我想去拍夜景。",
+    "expected_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "技术咨询",
+      "POI导航"
+    ],
+    "expected_behavior": [
+      "先解答开机故障",
+      "再提供清华大学导航；起点不明时询问"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_013",
+    "name": "多跳任务（先服务站再实时问题）",
+    "category": "sequential",
+    "input": "帮我找一家最近的小米之家。另外，顺便查一下小米汽车现在的交付周期是多久？",
+    "expected_tools": [
+      "query_service_station_and_navigate",
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "服务站查询",
+      "实时资讯"
+    ],
+    "expected_behavior": [
+      "查询附近小米之家",
+      "查询小米汽车最新交付周期并说明具体车型或条件"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_014",
+    "name": "多跳任务（先服务站再技术问题）",
+    "category": "sequential",
+    "input": "请给我导航去附近的苹果官方维修点。在路上我想了解一下，iPhone 电池健康度掉到 80% 以下必须更换吗？",
+    "expected_tools": [
+      "query_service_station_and_navigate",
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "服务站导航",
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "查询苹果官方维修点导航",
+      "回答电池健康度与更换建议，区分建议和必须"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_015",
+    "name": "多跳任务（先POI再实时问题）",
+    "category": "sequential",
+    "input": "我想去欢乐谷玩，请生成导航链接。顺便查一下今天欢乐谷闭园时间是几点？",
+    "expected_tools": [
+      "query_service_station_and_navigate",
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "POI导航",
+      "实时资讯"
+    ],
+    "expected_behavior": [
+      "确认欢乐谷具体城市或园区并提供导航",
+      "查询对应园区当日闭园时间"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "case_016",
+    "name": "多跳任务（先POI再技术问题）",
+    "category": "sequential",
+    "input": "导航去中关村电子城。另外我想问问，组装一台 4090 显卡的电脑大概需要多大功率的电源？",
+    "expected_tools": [
+      "query_service_station_and_navigate",
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "POI导航",
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "查询中关村电子城位置和导航",
+      "根据 4090 显卡和整机功耗给出电源功率选型依据"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  }
+]
