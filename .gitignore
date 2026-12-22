@@ -17,15 +17,5 @@ logs/
 .idea/
 .vscode/
 
-# 本地环境、会话与构建产物
-.venv/
-venv/
-user_memory/
-__MACOSX/
-._*
-*.pem
-*.key
-*.sqlite*
-*.egg-info/
-build/
-dist/
+# 暂时不开放
+experiments_demo/

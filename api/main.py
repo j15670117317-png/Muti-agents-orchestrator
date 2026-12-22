@@ -58,7 +58,7 @@ def create_fast_api() -> FastAPI:
 if __name__ == '__main__':
     print("1.准备启动Web服务器")
     try:
-        uvicorn.run(app=create_fast_api(), host="127.0.0.1", port=8000)
+        uvicorn.run(app=create_fast_api(), host="127.0.0.1", port=8010)
 
         logger.info("2.启动Web服务器成功...")
 
