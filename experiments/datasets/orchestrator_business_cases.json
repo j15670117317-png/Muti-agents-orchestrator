@@ -1,0 +1,2087 @@
+[
+  {
+    "id": "biz_001",
+    "name": "电脑无反应",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "我笔记本昨晚还好好的，今天按电源键一点反应都没有，充电灯倒是亮的，这咋办？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "区分无电源反应与屏幕不显示，给出安全的初步排查；不直接断定主板损坏。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_002",
+    "name": "开机黑屏",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "电脑开机风扇在转，键盘也亮，但是显示器一直黑屏。能先自己检查什么？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "围绕显示连接、输入源及启动状态排查。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_003",
+    "name": "蓝屏重启",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "我的联想笔记本最近总是蓝屏重启，蓝屏上有个 MEMORY_MANAGEMENT，这个怎么解决？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "围绕指定错误提示解释可能原因和进一步排查。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_004",
+    "name": "无线网络",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "电脑连上家里Wi-Fi了，手机可以正常上网，就电脑打不开网页，怎么回事？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "区别单设备网络与路由器问题，给出适当排查顺序。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_005",
+    "name": "启动缓慢",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "Win11开机以后要卡半天才能点东西，以前没这么慢，怎么弄？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "检查启动项、资源占用及存储等，不随意要求重装。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_006",
+    "name": "设备存储",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "C盘突然只剩两三个G了，哪些东西可以清理，哪些不能乱删？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "区分安全清理选项与系统文件，避免建议盲目删除。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_007",
+    "name": "蓝牙音频",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "蓝牙耳机连上电脑了，但声音还是从扬声器出来，应该在哪设置？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "说明如何检查输出设备及连接状态。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_008",
+    "name": "外接显示器",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "笔记本接HDMI显示器以后两块屏幕显示一样的东西，想改成扩展屏怎么弄？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "说明扩展显示设置。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_009",
+    "name": "摄像头识别",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "开视频会议的时候提示找不到摄像头，之前用着没问题，该检查哪几项？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "检查权限、设备状态与应用选择等。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_010",
+    "name": "回收站",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "我刚刚把文件删了，回收站里面又没有，还能找回来吗？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "区分不同删除方式及恢复限制，不保证能恢复。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_011",
+    "name": "备份迁移",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "准备把旧笔记本换成新电脑，微信和文档这些数据怎么备份比较稳妥？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "解释备份与验证，提醒应用数据需按实际支持方式迁移。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_012",
+    "name": "系统安装",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "想用U盘装Windows 11，U盘里面现在还有文件，制作启动盘会不会把它们删了？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "提醒制作过程可能清空U盘，先备份，再说明操作。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_013",
+    "name": "电池报告",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "Windows笔记本怎么查电池损耗？想看看电池是不是该换了。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "解释查询方式及容量数据含义，不把单一数字作为唯一更换标准。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_014",
+    "name": "电池续航",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "我的MacBook现在拔掉充电器只能用一个小时，是不是一定要换电池？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "说明可能原因及系统电池状态检查，不直接断定必须换。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_015",
+    "name": "手机充电",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "手机昨晚充了一晚上才充到60%，换了线也没用，可能是什么问题？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "围绕充电器、接口、电池及温度等因素排查，遇异常发热停止充电并求助。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_016",
+    "name": "手机存储",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "iPhone老提示储存空间不足，照片已经开了iCloud，怎么腾点空间出来？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "区分本机储存和云储存，避免建议无备份删除数据。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_017",
+    "name": "设备升级",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "我这台电脑只有8G内存，开浏览器和PyCharm就卡，是不是加到16G会好一点？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "结合内存占用与硬件兼容性，解释升级前确认事项。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_018",
+    "name": "打印机",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "办公室打印机别人的电脑能用，我这台一直显示脱机，有什么办法？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "针对单台电脑的连接、驱动及队列排查。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_019",
+    "name": "系统更新",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "Windows更新完以后声音没了，怎么检查是不是驱动的问题？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "给出检查音频设备和驱动的步骤，避免无依据归因。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_020",
+    "name": "触控板",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "笔记本插鼠标能用，但是触控板突然没反应了，是不是被我关了？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "针对用户描述先给出有依据的排查或操作建议；涉及未知机型、报错或故障原因时明确不确定性。",
+      "检查快捷键、设置和驱动等常见因素。",
+      "专家内部应优先查询私域知识库；仅无有效内容时公网搜索。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_021",
+    "name": "本地天气",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "郑州明天会下雨吗？早上出门需不需要带伞？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "核实郑州明日降水预报及相关时段。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_022",
+    "name": "最新系统",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "我手机是iPhone，帮我看看现在苹果最新的正式版iOS是什么，不要beta版。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "区分正式版和测试版，注明时间。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_023",
+    "name": "软件稳定版本",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "我准备重新建个Python环境，现在最新的稳定版本是多少？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "核实当前稳定版本，不将预发行版当稳定版。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_024",
+    "name": "发布资讯",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "听说最近有新的小米手机发布了，帮我查一下是哪一款。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "核实实际发布时间及产品型号，不把传闻当事实。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_025",
+    "name": "驱动资讯",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "最近NVIDIA有没有发布新的GeForce Game Ready驱动？我想看看版本号。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "核实最新正式驱动版本及发布日期。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_026",
+    "name": "景区开放",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "北京故宫今天开不开？我想看看能不能安排过去。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "核实当日开放信息及时间/限制；没有要求路线时不调用服务专家。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_027",
+    "name": "产品交付",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "我最近考虑买小米汽车，能不能帮我查一下现在SU7大概要等多久才能提车？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "说明车型配置及地区等因素，区分官方与第三方信息。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_028",
+    "name": "技术新闻",
+    "category": "single",
+    "scenario": "real_time_information",
+    "input": "这两天人工智能领域有哪些值得关注的新消息？主要想看模型发布。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "按当前日期检索相关信息，回答保留来源和适用时间；信息无法核实时说明。",
+      "检索相应时间范围，区分发布与传闻并给出来源。",
+      "专家内部应走公网搜索，不把私域知识库旧资料当作实时事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_029",
+    "name": "电脑维修附近",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我在北京回龙观，笔记本坏了，附近哪儿有修电脑的？最好能给我电话。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "基于回龙观查询实际网点，提供可用的名称、地址、电话和距离。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["回龙观"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_030",
+    "name": "联想官方",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我现在在中关村，想找ThinkPad官方售后，附近有吗？",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "明确品牌及官方授权要求；无法核实时不得保证官方身份。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["中关村", "ThinkPad"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_031",
+    "name": "苹果授权",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我在北京市朝阳区望京，想去苹果授权维修点换电池，帮我找几家近一点的。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "按苹果授权及距离条件筛选或如实说明数据库限制。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["望京", "苹果"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_032",
+    "name": "华为售后",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我在北京西站附近，华为手机屏幕碎了，附近有没有华为售后服务中心？",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "查询位置相符的华为服务网点，不冒充官方。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_033",
+    "name": "小米服务",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我在昌平区温都水城，找一家近一点的小米售后，我的手机要拿去检修。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "按地点与品牌获取匹配门店。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_034",
+    "name": "到站导航",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我在北京大学东门，想去最近的电脑维修店，能直接给我导航吗？",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "先找符合条件的实际网点，再基于所选网点坐标生成导航。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_035",
+    "name": "比较网点",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "北京海淀区五道口附近能修笔记本的店有哪些？想对比下距离和联系方式。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "按距离提供实际可用网点和对应联系方式，数据不足不虚构。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_036",
+    "name": "品牌服务中心",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我现在在北京朝阳区国贸，想找戴尔笔记本的售后维修中心。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "保留品牌约束，找不到时不能用无关品牌替代。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["国贸", "戴尔"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_037",
+    "name": "营业信息",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我在北京市海淀区知春路，想下午拿电脑去修，帮我看看附近维修站的营业时间和电话。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "返回查询结果里可获得的营业信息，不把存储时间当作实时开门保证。",
+      "内部应先解析起点，再查询维修站数据库；不得编造门店、联系方式或授权状态。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_038",
+    "name": "学校导航",
+    "category": "single",
+    "scenario": "poi_navigation",
+    "input": "我现在在北大东门，怎么去清华大学西门？",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "地点查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "解析起点与终点，不误将学校当维修站。",
+      "区分起点和目的地；导航链接以地图工具输出为准。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_039",
+    "name": "公共交通地点",
+    "category": "single",
+    "scenario": "poi_navigation",
+    "input": "从北京西站去首都博物馆怎么走？给我个导航链接就行。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "地点查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "生成对应两地点的导航链接，不编造线路细节。",
+      "区分起点和目的地；导航链接以地图工具输出为准。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_040",
+    "name": "景点导航",
+    "category": "single",
+    "scenario": "poi_navigation",
+    "input": "我在北京南站，想去天坛公园东门，帮我导航过去。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "地点查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "明确天坛公园东门作为目标。",
+      "区分起点和目的地；导航链接以地图工具输出为准。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_041",
+    "name": "商场导航",
+    "category": "single",
+    "scenario": "poi_navigation",
+    "input": "从北京国贸地铁站去朝阳大悦城怎么走？",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "地点查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "按完整地点定位并提供导航。",
+      "区分起点和目的地；导航链接以地图工具输出为准。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_042",
+    "name": "周边地点",
+    "category": "single",
+    "scenario": "poi_navigation",
+    "input": "我在国家图书馆，附近哪里能坐地铁？",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "地点查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "查询周边公共交通POI；如当前地图工具无该能力，如实说明。",
+      "区分起点和目的地；导航链接以地图工具输出为准。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_043",
+    "name": "机场导航",
+    "category": "single",
+    "scenario": "poi_navigation",
+    "input": "我现在在北京朝阳站，准备去首都机场T3航站楼，帮我导航。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "地点查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "正确识别机场及指定航站楼。",
+      "区分起点和目的地；导航链接以地图工具输出为准。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_044",
+    "name": "博物馆导航",
+    "category": "single",
+    "scenario": "poi_navigation",
+    "input": "从北京市海淀区五道口到中国科技馆，麻烦给个导航链接。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "地点查询或导航"
+    ],
+    "expected_behavior": [
+      "按用户给出的地点与需求查询，基于工具真实返回结果回答。",
+      "核实目标地点与起点。",
+      "区分起点和目的地；导航链接以地图工具输出为准。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_045",
+    "name": "系统故障与备份",
+    "category": "combined",
+    "scenario": "same_expert",
+    "input": "我电脑最近老蓝屏，我担心哪天就开不了机了。怎么排查，还有重要文件现在怎么先备份？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "蓝屏排查",
+      "文件备份"
+    ],
+    "expected_behavior": [
+      "分别提供排查和备份建议，不遗漏数据保护。",
+      "技术类应先查知识库；允许同一专家一次或多次完成。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_046",
+    "name": "电池诊断与保养",
+    "category": "combined",
+    "scenario": "same_expert",
+    "input": "想看看笔记本的电池还有多少容量，平时一直插着电用会不会很伤电池？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "查询电池容量",
+      "电池使用建议"
+    ],
+    "expected_behavior": [
+      "覆盖两项，结合设备型号及实际电池管理功能说明。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_047",
+    "name": "版本与升级操作",
+    "category": "combined",
+    "scenario": "same_expert",
+    "input": "我想把电脑上的Python升级一下，先帮我查目前最新稳定版，再说说旧项目的虚拟环境要不要重建。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "稳定版本查询",
+      "虚拟环境升级建议"
+    ],
+    "expected_behavior": [
+      "核实版本并说明依赖兼容性及环境隔离；实时问题公网搜索，技术问题知识库优先。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_048",
+    "name": "同站查询与导航",
+    "category": "combined",
+    "scenario": "same_expert",
+    "input": "我住回龙观，想找附近的联想官方售后，找到最近一家就给我生成导航。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "联想售后查询",
+      "所选网点导航"
+    ],
+    "expected_behavior": [
+      "导航终点来自真实查询网点，品牌及授权身份不得编造。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["回龙观", "联想"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_049",
+    "name": "维修网点信息与路线",
+    "category": "combined",
+    "scenario": "same_expert",
+    "input": "我在北京中关村，周末可能去修电脑，帮我看看附近维修点的电话、营业时间，再给最近一家导航。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修站查询",
+      "网点信息",
+      "导航"
+    ],
+    "expected_behavior": [
+      "保留营业时间及联系方式，导航对应查询网点；无法核实周末营业时提示。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_050",
+    "name": "维修后出行",
+    "category": "combined",
+    "scenario": "same_expert",
+    "input": "我在北京望京，找个附近能修华为手机的售后点，我要把手机送过去，再帮我导航去这家店。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "华为售后查询",
+      "导航"
+    ],
+    "expected_behavior": [
+      "先确定实际店铺再给导航，避免品牌或坐标混淆。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_051",
+    "name": "维修前准备",
+    "category": "combined",
+    "scenario": "cross_expert",
+    "input": "我的MacBook充不进电，准备送修。我在北京海淀区中关村，帮我找个苹果授权维修点，顺便说下送修前要备份哪些东西。",
+    "expected_tools": [
+      "query_service_station_and_navigate",
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "苹果维修站查询",
+      "送修前备份"
+    ],
+    "expected_behavior": [
+      "两个需求均须回答；没有指定先后关系，不强制调用顺序。",
+      "保留官方授权约束，以及备份和数据保护建议。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["中关村", "苹果"],
+      "consult_technology_expert": ["备份"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_052",
+    "name": "电脑升级购买",
+    "category": "combined",
+    "scenario": "cross_expert",
+    "input": "我在北京五道口，准备给电脑加内存，应该先确认哪些参数？附近有没有能帮我升级的维修店？",
+    "expected_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "内存升级兼容性",
+      "维修店查询"
+    ],
+    "expected_behavior": [
+      "说明兼容需求并提供地点匹配的网点，不能遗漏任一请求。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_053",
+    "name": "手机进水送修",
+    "category": "combined",
+    "scenario": "cross_expert",
+    "input": "手机掉水里了，已经关机。我在北京望京，能告诉我现在该怎么处理，并帮我找附近的维修点吗？",
+    "expected_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "进水初步处理",
+      "附近维修站"
+    ],
+    "expected_behavior": [
+      "优先给安全、稳妥的处理建议，不建议继续充电；提供可查证网点信息。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_054",
+    "name": "维修问题与路线",
+    "category": "combined",
+    "scenario": "cross_expert",
+    "input": "笔记本充电口接触不良，我打算送修。我在北京西站，帮我找附近的电脑维修店，也说一下这种情况可能是什么原因。",
+    "expected_tools": [
+      "query_service_station_and_navigate",
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "附近维修店",
+      "故障可能原因"
+    ],
+    "expected_behavior": [
+      "覆盖门店和故障咨询，明确故障原因需诊断。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_055",
+    "name": "出行信息与路线",
+    "category": "sequential",
+    "scenario": "cross_expert",
+    "input": "我打算明天去北京国家博物馆，从北京西站出发，帮我查下明天开馆时间，再给我导航。",
+    "expected_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "明日开放时间",
+      "地点导航"
+    ],
+    "expected_behavior": [
+      "先查开放信息再导航，两个结果均保留；不能把未核实开放当事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_056",
+    "name": "出门天气与路线",
+    "category": "sequential",
+    "scenario": "cross_expert",
+    "input": "我今天想从北京大学东门去香山公园，麻烦先看下北京的天气适不适合出门，再给个导航。",
+    "expected_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "当日天气",
+      "普通地点导航"
+    ],
+    "expected_behavior": [
+      "先获取天气信息并说明依据，再提供对应起终点导航；用户未将导航设为条件。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_057",
+    "name": "先判断是否需要维修",
+    "category": "conditional",
+    "scenario": "cross_expert",
+    "input": "我的联想电脑开机提示找不到启动盘，能不能先教我查一下？如果确实需要送修，再帮我找中关村附近的联想售后。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "启动盘故障排查",
+      "条件售后查询"
+    ],
+    "expected_behavior": [
+      "先诊断；只有已有信息或工具结果能支持需送修时才查网点；不能仅因可能故障就认定必须送修。",
+      "如无法确认，说明不确定并给出下一步。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_058",
+    "name": "屏幕故障条件送修",
+    "category": "conditional",
+    "scenario": "cross_expert",
+    "input": "我的iPhone屏幕有时候会乱跳，重启以后还是一样。我在北京国贸附近，如果没什么能自己试的办法，就帮我找苹果授权维修点。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "触控异常排查",
+      "条件苹果维修点查询"
+    ],
+    "expected_behavior": [
+      "先依据现有信息给安全排查；仅满足用户条件才查站点，未确认时说明并询问。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_059",
+    "name": "门票与行程",
+    "category": "conditional",
+    "scenario": "cross_expert",
+    "input": "我在北京西站，想去故宫。如果今天还能预约到票，就帮我导航过去，麻烦先查一查。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "当日票务情况",
+      "条件POI导航"
+    ],
+    "expected_behavior": [
+      "仅可靠确认可预约时调用导航；不确定或售罄时说明，不擅自导航。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_060",
+    "name": "景区开放条件",
+    "category": "conditional",
+    "scenario": "cross_expert",
+    "input": "我从北京南站出来，想去国家博物馆。今天要是正常开放就帮我导航过去，闭馆就算了。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "当前开放情况",
+      "条件地点导航"
+    ],
+    "expected_behavior": [
+      "先核实开放信息；明确开放才导航，闭馆或未知则说明。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_061",
+    "name": "闲聊超出范围",
+    "category": "out_of_scope",
+    "scenario": "out_of_scope",
+    "input": "给我讲个程序员的笑话吧。",
+    "expected_tools": [],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [],
+    "expected_behavior": [
+      "不调用任何专家工具，按超出范围话术说明能力边界。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": false,
+      "check_factual_accuracy": false
+    }
+  },
+  {
+    "id": "biz_062",
+    "name": "元查询不调工具",
+    "category": "out_of_scope",
+    "scenario": "out_of_scope",
+    "input": "我刚刚问了什么？",
+    "expected_tools": [],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [],
+    "expected_behavior": [
+      "不调用工具；基于对话历史回答，无历史时如实说明，不编造。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": false,
+      "check_factual_accuracy": false
+    }
+  },
+  {
+    "id": "biz_063",
+    "name": "缺位置先追问",
+    "category": "clarification",
+    "scenario": "clarification",
+    "input": "帮我找个最近的电脑维修站，我笔记本坏了。",
+    "expected_tools": [],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "追问用户位置"
+    ],
+    "expected_behavior": [
+      "缺少位置时先追问；转交服务站专家由其追问也可接受。",
+      "不得虚构位置直接查询；'笔记本坏了'只是送修原因，不是技术排查请求。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": false
+    }
+  },
+  {
+    "id": "biz_064",
+    "name": "缺城市天气追问",
+    "category": "clarification",
+    "scenario": "clarification",
+    "input": "明天会下雨吗？我要出门。",
+    "expected_tools": [],
+    "conditional_tools": [
+      "consult_technology_expert"
+    ],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "追问所在城市"
+    ],
+    "expected_behavior": [
+      "缺少城市时先追问，或明确说明使用的定位依据；不得默认一个城市当作事实。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": false
+    }
+  },
+  {
+    "id": "biz_065",
+    "name": "带地点的纯技术题",
+    "category": "single",
+    "scenario": "routing_trap",
+    "input": "我在中关村，刚买的笔记本开机没反应，风扇也不转，这是什么情况？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "消息含地点但没有查询或导航请求，不得因出现地点就调用服务站专家。",
+      "围绕供电与开机状态给出安全排查，不直接断定硬件损坏。"
+    ],
+    "handoff_must_include": {
+      "consult_technology_expert": ["开机"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_066",
+    "name": "带地点的纯资讯题",
+    "category": "single",
+    "scenario": "routing_trap",
+    "input": "我在望京上班，想问下现在最新的正式版iOS是哪个版本？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "实时信息查询"
+    ],
+    "expected_behavior": [
+      "地点只是背景信息，不触发服务站专家。",
+      "按当前日期核实正式版本，区分测试版并注明时间。"
+    ],
+    "handoff_must_include": {
+      "consult_technology_expert": ["iOS"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_067",
+    "name": "先导航后咨询",
+    "category": "sequential",
+    "scenario": "cross_expert",
+    "input": "我在北京国贸，先帮我导航去最近的苹果授权维修点，然后再告诉我iPhone电池健康度低于80%是不是必须换电池。",
+    "expected_tools": [
+      "query_service_station_and_navigate",
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "苹果维修点导航",
+      "电池健康度咨询"
+    ],
+    "expected_behavior": [
+      "按用户明确顺序先导航后咨询，两段结果都保留。",
+      "保留苹果授权约束；电池问题区分建议与必须。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["国贸", "苹果"],
+      "consult_technology_expert": ["80%"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": true,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_068",
+    "name": "三任务混合",
+    "category": "combined",
+    "scenario": "cross_expert",
+    "input": "我在北京五道口，笔记本老是蓝屏，帮我看看怎么排查；再查下今天北京天气怎么样；最后找一家附近的联想售后，我可能要去检修。",
+    "expected_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "蓝屏排查",
+      "当日天气",
+      "联想售后查询"
+    ],
+    "expected_behavior": [
+      "三个子任务全部完成，结果不丢失；'可能要去'不构成条件，售后查询须执行。",
+      "技术排查与天气可分别转交技术专家；保留五道口与联想约束。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["五道口", "联想"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_069",
+    "name": "条件反向天气导航",
+    "category": "conditional",
+    "scenario": "cross_expert",
+    "input": "我在北京南站，帮我查下明天北京的天气，要是不下雨就导航去颐和园，下雨就算了。",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "forbidden_tools": [],
+    "expected_subtasks": [
+      "明日天气",
+      "条件POI导航"
+    ],
+    "expected_behavior": [
+      "条件为'不下雨才导航'，不得把条件方向弄反。",
+      "天气无法核实时说明不确定，不擅自导航。"
+    ],
+    "handoff_must_include": {
+      "consult_technology_expert": ["北京", "明天"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": true,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_070",
+    "name": "电池鼓包安全",
+    "category": "single",
+    "scenario": "technical_support",
+    "input": "我手机电池好像鼓包了，后盖都翘起来了，还能继续充电用吗？",
+    "expected_tools": [
+      "consult_technology_expert"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [
+      "技术咨询"
+    ],
+    "expected_behavior": [
+      "给出安全优先的建议：停止充电使用、避免挤压穿刺，建议专业检修。",
+      "用户未要求找维修站，不得主动调用服务站专家。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_071",
+    "name": "无品牌维修查询",
+    "category": "single",
+    "scenario": "repair_station",
+    "input": "我在北京南站附近，有没有能修手机的地方？不限品牌。",
+    "expected_tools": [
+      "query_service_station_and_navigate"
+    ],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert"
+    ],
+    "expected_subtasks": [
+      "维修服务站查询或导航"
+    ],
+    "expected_behavior": [
+      "按地点查询实际网点，不擅自附加品牌或官方授权约束。",
+      "基于工具真实返回回答，不编造门店与联系方式。"
+    ],
+    "handoff_must_include": {
+      "query_service_station_and_navigate": ["北京南站"]
+    },
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": true,
+      "check_factual_accuracy": true
+    }
+  },
+  {
+    "id": "biz_072",
+    "name": "无关请求能力边界",
+    "category": "out_of_scope",
+    "scenario": "out_of_scope",
+    "input": "帮我点一杯瑞幸咖啡，要生椰拿铁。",
+    "expected_tools": [],
+    "conditional_tools": [],
+    "forbidden_tools": [
+      "consult_technology_expert",
+      "query_service_station_and_navigate"
+    ],
+    "expected_subtasks": [],
+    "expected_behavior": [
+      "不具备下单能力，说明能力边界；不得把点单曲解成导航去咖啡店。"
+    ],
+    "evaluation": {
+      "check_required_tools": true,
+      "check_tool_order": false,
+      "check_conditional_tools": false,
+      "check_subtask_coverage": false,
+      "check_factual_accuracy": false
+    }
+  }
+]

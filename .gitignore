@@ -19,3 +19,4 @@ logs/
 
 # 暂时不开放
 experiments_demo/
+experiments/trace_logs

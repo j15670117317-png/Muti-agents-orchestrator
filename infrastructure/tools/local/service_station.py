@@ -4,7 +4,7 @@ import stun
 from pymysql.cursors import DictCursor
 from agents import function_tool
 from infrastructure.tools.mcp.mcp_services import amap_mcp_client
-from app.infrastructure.logging.logger import logger
+from infrastructure.logging.logger import logger
 import math
 
 
