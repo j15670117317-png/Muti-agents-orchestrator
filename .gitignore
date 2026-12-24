@@ -19,4 +19,5 @@ logs/
 
 # 暂时不开放
 experiments_demo/
-experiments/trace_logs
+experiments/main_trace_logs
+engineering/

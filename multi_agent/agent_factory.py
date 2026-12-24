@@ -30,7 +30,7 @@ async def consult_technology_expert(query:str):
         return result.final_output
     except Exception as e:
         logger.exception(e)
-        print(f"当前咨询和技术专家不能回答这个问题，因为{str(e)}")
+        return f"当前咨询和技术专家不能回答这个问题，因为{str(e)}"
 
 @function_tool
 async def query_service_station_and_navigate(

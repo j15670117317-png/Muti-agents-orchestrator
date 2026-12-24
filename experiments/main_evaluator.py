@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 from contextlib import AsyncExitStack
 from pathlib import Path
 from agents import Runner, trace
@@ -21,6 +22,19 @@ set_tracing_disabled(False)
 set_trace_processors([
     ConsoleTraceProcessor()
 ])
+#专家名
+EXPERTS = {
+    "consult_technology_expert",
+    "query_service_station_and_navigate"
+}
+#主调度Agent名称
+ORCHESTRATOR_NAME = "调度智能体"
+
+#专家Agent运行错误前缀
+EXPERT_ERROR_PREFIXES = (
+    "当前咨询和技术专家不能回答",
+    "业务专家暂时无法回答"
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -36,221 +50,84 @@ def load_trace(trace_path):
     with open(trace_path) as f:
         return [json.loads(line) for line in f if line.strip()]
 
+# ================解析parse==============
 
-def extract_tool_calls(records:list[dict]):
+def _find_owner(span_id_to_span:dict, span):
+
+    while span['parent_id'] in span_id_to_span:
+        span = span_id_to_span[span['parent_id']]
+        span_data = span.get('span_data')
+        if span_data.get('type') == 'agent':
+            return span_data.get('name')
+
+    return None
+
+#遍历一个trace，找到所有tool_calls、usages、orchestrator_tool_calls
+def parse_trace(records):
+
+    span_id_to_span = {
+        record['id']:record
+        for record in records
+        if record.get('id') and record['object'] == 'trace.span'
+    }
+
     tool_calls = []
-    for record in records:
-        data:dict = record.get('span_data')
+    generation_usages = []
 
-        if data["type"] == "function":
+    for span in span_id_to_span.values():
+        span_data = span.get('span_data')
+        span_type = span_data.get('type')
+
+        if span_type == 'generation':
+            generation_usages.append(span_data.get('usage',{}))
+        elif span_type == 'function':
             tool_calls.append({
-                'name':data.get('name'),
-                'arguments':data.get('input'),
-                'output':data.get('output')
+                'name':span_data.get('name'),
+                'arguments':span_data.get('input'),
+                'output':span_data.get('output'),
+                'owner':_find_owner(span_id_to_span, span),
+                'error':span.get('error'),
+                'started_at':span.get('started_at'),
+                'ended_at':span.get('ended_at')
             })
-    return tool_calls
+    tool_calls.sort(key=lambda x:x.get('started_at') or "")
 
-def extract_final_answer(records:list[dict]):
-    final_answer = ''
-    for record in records:
-        data:dict = record.get('span _data')
+    total_usage = sum(
+        usage
+        for generation in generation_usages
+        for usage in generation.values()
+        if usage and usage is not None
+    )
 
-        if data['type'] == 'generation':
-            outputs = data['output']
-            for output in outputs:
-                if (output.get('role') == 'assistant'
-                        and not output.get('tool_calls')
-                        and output.get('content')):
-                    final_answer = output.get('content')
+    orchestrator_tool_calls = [tool for tool in tool_calls if tool.get('owner') == ORCHESTRATOR_NAME]
 
-    return final_answer
+    return total_usage, tool_calls,orchestrator_tool_calls
 
-def evaluate_tool_calls(tool_calls, expected_tool_calls):
-    args = tool_calls['arguments']
-    return (args is not None
-            and args == expected_tool_calls['arguments'])
+# ================评估工具调用================
 
-def evaluate_final_answer(final_answer, expected_answer):
-    return (final_answer is not None
-            and final_answer == expected_answer)
+#返回工具是否调用正确、没有调用禁止的工具、没有调用额外的工具
+def evaluate_tools_selection(test_case,tool_calls):
 
-def evaluate(records:list[dict],test_case):
-    tool_calls = extract_tool_calls(records)
-    tool_match = evaluate_tool_calls(tool_calls,test_case['expected_tools'])
+    actual_tools = {tool['name'] for tool in tool_calls}
 
-    final_answer = extract_final_answer(records)
-    answer_match = evaluate_final_answer(final_answer, test_case['expected_answer'])
+    expected_tools = set(test_case.get('expected_tools'))
+    conditional_tools = set(test_case.get('conditional_tools', []))
+    forbidden_tools = set(test_case.get('forbidden_tools', []))
+
+    #拿到工具白名单
+    allowlist = expected_tools | conditional_tools
+
+    tool_correct = allowlist.issubset(actual_tools)
+
+    no_forbidden = forbidden_tools.isdisjoint(actual_tools)
+
+    no_extra = actual_tools.issubset(allowlist)
 
     return {
-        "tool_correct": tool_match,
-        "answer_correct": answer_match,
-        "passed": tool_match and answer_match
+        'tool_correct': tool_correct,
+        'no_forbidden': no_forbidden,
+        'no_extra': no_extra
     }
-async def run_test_case(test_case):
-
-    # 1. 执行 Agent
-    with trace(
-        workflow_name="Batch-Evaluation",
-        metadata={
-            "case_id": test_case["id"]
-        }
-    ) as current_trace:
-
-        result = await Runner.run(
-            orchestrator_agent,
-            test_case["input"]
-        )
-
-        trace_id = current_trace.trace_id
-
-    # 2. 加载本地 Trace
-    trace_path = Path("main_trace_logs") / f"{trace_id}.jsonl"
-
-    records:list[dict] = load_trace(trace_path)
-
-    # 3. 执行本地评测
-    scores = evaluate(records, test_case)
-
-    # 6. 返回评测结果
-    return {
-        "case_id": test_case["id"],
-        "input": test_case["input"],
-        "trace_id": trace_id,
-        "final_answer": result.final_output,
-        **scores
-    }
-
-def calculate_metrics(results):
-
-    total = len(results)
-
-    if total == 0:
-        return {}
-
-    metrics = {
-        "total_cases": total
-    }
-
-    # 1. 正确性指标
-    fields = [
-        "tool_correct",
-        "arguments_correct",
-        "execution_success",
-        "answer_correct",
-        "passed"
-    ]
-
-    for field in fields:
-
-        correct = sum(
-            result[field]
-            for result in results
-        )
-
-        metrics[field + "_rate"] = correct / total
-
-    # 2. 延迟指标
-    latencies = [
-        result["latency_ms"]
-        for result in results
-    ]
-
-    metrics["latency"] = {
-        "mean_ms": round(mean(latencies), 2),
-        "p50_ms": round(
-            float(np.percentile(latencies, 50)), 2
-        ),
-        "p95_ms": round(
-            float(np.percentile(latencies, 95)), 2
-        ),
-        "p99_ms": round(
-            float(np.percentile(latencies, 99)), 2
-        ),
-        "min_ms": round(min(latencies), 2),
-        "max_ms": round(max(latencies), 2)
-    }
-
-    # 3. Token 消耗
-    metrics["tokens"] = {
-        "total_input_tokens": sum(
-            r["input_tokens"] for r in results
-        ),
-        "total_output_tokens": sum(
-            r["output_tokens"] for r in results
-        ),
-        "total_tokens": sum(
-            r["total_tokens"] for r in results
-        ),
-        "mean_tokens": round(
-            mean(r["total_tokens"] for r in results),
-            2
-        )
-    }
-    total_cached_tokens = sum(
-        r["cached_input_tokens"]
-        for r in results
-    )
-
-    total_input_tokens = metrics["tokens"]["total_input_tokens"]
-
-    metrics["tokens"]["total_cached_input_tokens"] = (
-        total_cached_tokens
-    )
-
-    metrics["tokens"]["cache_hit_rate"] = (
-        round(total_cached_tokens / total_input_tokens, 4)
-        if total_input_tokens > 0
-        else 0.0
-    )
-    # 4. 调用次数
-    metrics["requests"] = {
-        "total_llm_requests": sum(
-            r["llm_requests"] for r in results
-        ),
-        "mean_llm_requests": mean(
-            r["llm_requests"] for r in results
-        ),
-        "total_tool_calls": sum(
-            r["tool_calls"] for r in results
-        ),
-        "mean_tool_calls": mean(
-            r["tool_calls"] for r in results
-        )
-    }
-
-    return metrics
-
-async def main():
-
-    dataset = load_dataset()
-
-    results = []
-    async with AsyncExitStack() as stack:
-        await stack.enter_async_context(search_mcp_client)
-        await stack.enter_async_context(amap_mcp_client)
-        try:
-            for test_case in dataset:
-
-                result = await run_test_case(test_case)
-
-                results.append(result)
-
-                print(json.dumps(
-                    result,
-                    ensure_ascii=False,
-                    indent=4
-                ))
-        except Exception as e:
-            logger.exception(e)
-            print(f"\n MCP连接异常原因 {e}\n")
-    metrics = calculate_metrics(results)
-
-    print("\n========== 评测报告 ==========")
-
-    report_path = BASE_DIR / "reports" / "main_evaluation_report.json"
-    with open(report_path, "w") as f:
-        f.write(json.dumps(metrics, ensure_ascii=False, indent=4))
-
 
 
 if __name__ == "__main__":
@@ -260,5 +137,3 @@ if __name__ == "__main__":
     set_trace_processors([
         ConsoleTraceProcessor()
     ])
-
-    asyncio.run(main())

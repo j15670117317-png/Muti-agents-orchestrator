@@ -1,4 +1,4 @@
-from agents import OpenAIChatCompletionsModel, OpenAIResponsesModel
+from agents import OpenAIChatCompletionsModel
 from openai import AsyncOpenAI
 from config.settings import settings
 
@@ -33,6 +33,6 @@ main_model = OpenAIChatCompletionsModel(
     openai_client=main_model_client)
 
 # 创建子调度模型
-sub_model = OpenAIResponsesModel(
+sub_model = OpenAIChatCompletionsModel(
     model=SUB_MODEL_NAME,
     openai_client=sub_model_client)

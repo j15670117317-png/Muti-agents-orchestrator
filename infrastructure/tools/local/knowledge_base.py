@@ -17,7 +17,7 @@ async def query_knowledge(question: str) -> Dict:
                 json={
                     'question': question,
                 },
-                timeout=60
+                timeout=180
             )
 
             responses.raise_for_status()
