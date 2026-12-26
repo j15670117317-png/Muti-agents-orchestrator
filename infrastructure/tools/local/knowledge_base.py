@@ -25,6 +25,7 @@ async def query_knowledge(question: str) -> Dict:
             return responses.json()
     except httpx.HTTPError as e:
         logger.error(f"请求知识库服务错误，错误信息为：{e}")
+        return {"error": f"知识库服务调用失败：{e}"}
 
 async def main():
     result = await query_knowledge(question="电脑不能开机怎么解决?")

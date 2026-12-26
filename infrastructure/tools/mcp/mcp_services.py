@@ -5,6 +5,8 @@ from typing import Dict, Any
 from agents.mcp import MCPServerSse, MCPServerSseParams, MCPServerStreamableHttp, MCPServerStreamableHttpParams
 
 from config.settings import settings
+import inspect
+
 
 search_mcp_client = MCPServerStreamableHttp(
     name='网页搜索工具',
@@ -111,4 +113,5 @@ async def test_amap_mcp():
         })
 
 if __name__ == '__main__':
+    print(f"inspect.signature(amap_mcp_client.call_tool): {inspect.signature(amap_mcp_client.call_tool)}")
     asyncio.run(test_amap_mcp())

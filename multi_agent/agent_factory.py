@@ -23,9 +23,6 @@ async def consult_technology_expert(query:str):
         result = await Runner.run(
             technical_agent,
             input=query,
-            run_config=RunConfig(
-                tracing_disabled=True
-            )
         )
         return result.final_output
     except Exception as e:
@@ -51,7 +48,6 @@ async def query_service_station_and_navigate(
         result = await Runner.run(
             comprehensive_service_agent,
             input=query,
-            run_config=RunConfig(tracing_disabled=True)
         )
         return result.final_output
     except Exception as e:

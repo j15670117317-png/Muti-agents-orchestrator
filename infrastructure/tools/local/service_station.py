@@ -1,3 +1,5 @@
+import asyncio
+
 from infrastructure.database.database_pool import pool
 import json
 import stun
@@ -5,29 +7,6 @@ from pymysql.cursors import DictCursor
 from agents import function_tool
 from infrastructure.tools.mcp.mcp_services import amap_mcp_client
 from infrastructure.logging.logger import logger
-import math
-
-
-def bd09mc_to_bd09(lng: float, lat: float) -> tuple[float, float]:
-    """
-    [工具函数] 百度墨卡托坐标 (BD09MC) 转 百度经纬度 (BD09)
-    百度地图 IP 定位 API 返回的是墨卡托坐标，导航 API 需要经纬度，因此必须转换。
-    来源：https://github.com/wandergis/coordTransform_py/blob/master/coordTransform_utils.py
-    """
-    x = lng
-    y = lat
-
-    # 1. 简单校验：如果坐标值过小，视为无效坐标（通常在中国境外或解析错误）
-    if abs(y) < 1e-6 or abs(x) < 1e-6:
-        return (0.0, 0.0)
-
-    # 2. 核心算法：墨卡托平面坐标转球面经纬度
-    lng = x / 20037508.34 * 180
-    lat = y / 20037508.34 * 180
-    lat = 180 / math.pi * (2 * math.atan(math.exp(lat * math.pi / 180)) - math.pi / 2)
-
-    return (lng, lat)
-
 
 def get_ip_via_stun():
     """
@@ -60,11 +39,12 @@ async def resolve_user_location_from_text(
     返回 JSON 字符串：
     {
         "ok": bool,
-        "lat": float,
-        "lng": float,
-        "source": "geocode" | "ip" | "fallback",
+        "lat": float,   # 仅 ok=True 时存在
+        "lng": float,   # 仅 ok=True 时存在
+        "source": "geocode" | "ip" | "failed",
+        "precision": "city"?,  # source=ip 时存在，表示仅城市级粗略坐标
         "original_input": str,
-        "error": str?  # 仅当 ok=False 时存在
+        "error": str?  # 仅当 ok=False 时存在，此时没有坐标，应向用户追问起点
     }
     """
 
@@ -92,75 +72,68 @@ async def resolve_user_location_from_text(
             # 3.1 调用MCP工具 百度地理编码
             geo_result = await amap_mcp_client.call_tool(
                 tool_name="amap_geocode_convert",
-                tool_args={
+                arguments={
                     "convert_direction":'address_to_coord',
                     "address": user_input,
                 })
 
-            # 3.2 MCP 返回的复杂结构
-            text = geo_result.content[0].text
-            text = json.loads(text)
-            result = text['result']
+            # 3.2 MCP 返回结构：{"code": "0", "msg": "success", "data": {...}}
+            data = json.loads(geo_result.content[0].text)
+            if str(data.get("code")) != "0":
+                raise ValueError(f"Geocode failed: {data.get('msg')}")
 
-            # 3.3  校验返回数据的完整性
-            if isinstance(result, dict) and "lat" in result['location'] and "lng" in result['location']:
-                lat = float(result['location']['lat'])
-                lng = float(result['location']['lng'])
-                logger.info(f"[Location] Geocode success: '{user_input}' → ({lat}, {lng})")
-                return json.dumps({
-                    "ok": True,
-                    "lat": lat,
-                    "lng": lng,
-                    "source": "geocode",
-                    "original_input": original_input
-                }, ensure_ascii=False)
-            else:
-                logger.warning(f"[Location] Geocode returned invalid result: {geo_result}")
+            result = data.get("data") or {}
+
+            # 3.3 解析坐标（location 为 "lng,lat" 字符串）
+            lng_str, lat_str = (result.get("location") or ",").split(",")[:2]
+            lat = float(lat_str)
+            lng = float(lng_str)
+            logger.info(f"[Location] Geocode success: '{user_input}' → ({lat}, {lng})")
+            return json.dumps({
+                "ok": True,
+                "lat": lat,
+                "lng": lng,
+                "source": "geocode",
+                "formatted_address": result.get("formatted_address"),
+                "match_level": result.get("match_level"),
+                "original_input": original_input
+            }, ensure_ascii=False)
         except Exception as e:
             # 3.4 如果 Geocode 报错，不抛出异常，而是吞掉错误继续向下走 IP 逻辑
             logger.warning(f"[Location] Geocode failed for '{user_input}': {e}")
 
-    #  获取 IP (注意：此处目前是获取运行环境 IP，生产环境建议改为前端获取传参注入)
-    user_ip = get_ip_via_stun()
+    #  todo改为前端获取传参注入
+    user_ip = await asyncio.to_thread(get_ip_via_stun)
 
     # 4. 尝试 IP 定位
     if user_ip and user_ip not in ("127.0.0.1", "localhost", "::1"):
         try:
             logger.debug(f"[Location] Trying IP location for: {user_ip}")
 
-            # 4.1 调用 MCP 工具：百度 IP 定位
+            # 4.1 调用 MCP 工具：高德 IP 定位（城市级）
             ip_result = await amap_mcp_client.call_tool("amap_ip_city_location", {"ip": user_ip})
 
-            # 4.2 解析 MCP 返回的 TextContent
-            text = ip_result.content[0].text
-            data = json.loads(text)
+            # 4.2 解析 MCP 返回：{"code": "0", "msg": "success", "data": {...}}
+            data = json.loads(ip_result.content[0].text)
+            if str(data.get("code")) != "0":
+                raise ValueError(f"IP location failed: {data.get('msg')}")
 
-            # 4.3 检查状态
-            if data.get("status") != 0:
-                logger.warning(f"[Location] IP location API error: {data.get('message', 'unknown')}")
-                raise ValueError("IP location API returned non-zero status")
+            result = data.get("data") or {}
 
-            point = data.get("content", {}).get("point", {})
-            x_str = point.get("x")
-            y_str = point.get("y")
+            # 4.3 IP 定位为城市级，坐标在 location（"lng,lat"）中
+            lng_str, lat_str = (result.get("location") or ",").split(",")[:2]
+            lng = float(lng_str)
+            lat = float(lat_str)
 
-            if not x_str or not y_str:
-                logger.warning(f"[Location] Missing x/y in IP location result: {data}")
-                raise ValueError("Missing x/y coordinates")
-
-            # 4.4 坐标转换
-            # 百度 IP API 返回的是 墨卡托坐标 (Mercator)，后续的维修站查询和导航使用的是 经纬度坐标 (Lat/Lng)，必须转换。
-            x = float(x_str)
-            y = float(y_str)
-
-            lng, lat = bd09mc_to_bd09(x, y)  # 注意顺序：返回 (lng, lat)
-
-            logger.info(f"[Location] IP location success: {user_ip} → ({lat:.6f}, {lng:.6f})")
+            logger.info(f"[Location] IP city location success: {user_ip} → ({lat:.6f}, {lng:.6f})")
             return json.dumps({
                 "ok": True,
                 "lat": lat,
                 "lng": lng,
                 "source": "ip",
+                "precision": "city",
+                "city": result.get("city") or result.get("province"),
+                "note": "IP 定位仅精确到城市级，需要精确导航时应向用户确认具体起点",
                 "original_input": original_input
             }, ensure_ascii=False)
 
@@ -168,28 +141,25 @@ async def resolve_user_location_from_text(
             logger.warning(f"[Location] IP location failed for {user_ip}: {e}")
 
     #  5. 兜底
-    # 防止整个流程失败导致 Agent 崩溃，返回一个默认坐标（通常是北京天安门）
-    fallback_lat, fallback_lng = 39.9042, 116.4074
-    logger.info("[Location] Using fallback coordinates (Beijing)")
-
+    # 不返回默认坐标：避免 Agent 把无关城市坐标当成用户位置继续查询/导航
+    logger.info("[Location] Failed to resolve user location")
     return json.dumps({
         "ok": False,
-        "error": "无法解析用户位置，使用默认坐标",
-        "lat": fallback_lat,
-        "lng": fallback_lng,
-        "source": "fallback",
+        "error": "无法确定用户位置，请向用户询问具体起点（如小区、地铁站或街道）",
+        "source": "failed",
         "original_input": original_input
     }, ensure_ascii=False)
 
 
 @function_tool
-def query_nearest_repair_shops_by_coords(lat: float, lng: float, limit: int = 3) -> str:
+def query_nearest_repair_shops_by_coords(lat: float, lng: float,brand: str = "", limit: int = 3) -> str:
     """
     根据给定的经纬度坐标，查询数据库中最近的维修站/服务站。
 
     Args:
         lat (float): 纬度 (BD09LL)
         lng (float): 经度 (BD09LL)
+        brand (str): 品牌，可选
         limit (int): 返回结果数量限制，默认为 3
 
     Returns:
@@ -200,14 +170,6 @@ def query_nearest_repair_shops_by_coords(lat: float, lng: float, limit: int = 3)
     try:
         connection = pool.connection()
         cursor = connection.cursor(DictCursor)
-
-        # 1. Haversine 距离计算公式
-        # 6371 是地球平均半径 (km)
-        # acos/cos/sin/radians 是三角函数
-        # 作用：给定两点坐标代入球面几何公式，算出它们在地球表面的直线距离（公里），并以此作为 distance_km 字段返回
-        # 6371 把计算出来的“弧度角度”转化为实际的“地面距离”
-        # radians()：经纬度通常是 角度 (Degrees) 三角函数必须使用 弧度 (Radians)
-
         sql = """
         SELECT
             id,
@@ -245,12 +207,16 @@ def query_nearest_repair_shops_by_coords(lat: float, lng: float, limit: int = 3)
             AND longitude IS NOT NULL
             AND ABS(latitude) <= 90
             AND ABS(longitude) <= 180
+            AND (
+                    %s = ''
+                    OR supported_brands LIKE CONCAT('%', %s, '%')
+                )
         ORDER BY distance_km ASC
         LIMIT %s
         """
 
         # 2. 执行SQL (lat, lng, lat (起点精度 起点维度 起点精度))
-        cursor.execute(sql, (lat, lng, lat, limit))
+        cursor.execute(sql, (lat, lng, lat,brand,f"%{brand}%", limit))
         rows = cursor.fetchall()
 
         logger.info(f"[NearestShops] Found {len(rows)} shops near ({lat}, {lng})")
